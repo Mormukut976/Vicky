@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚠️ Website Temporarily Suspended</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #2a0d0d 0%, #0b0d12 55%, #06070a 100%);
+    color: #e8ecf3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    line-height: 1.6;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    background: #12151d;
+    border: 1px solid #2a2f3d;
+    border-radius: 18px;
+    padding: 40px 32px;
+    box-shadow: 0 0 0 1px rgba(255,59,48,.08),
+                0 24px 70px rgba(0,0,0,.7),
+                0 0 90px rgba(255,59,48,.12);
+    text-align: center;
+  }
+
+  .icon-wrap {
+    width: 92px; height: 92px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: rgba(255,59,48,.12);
+    border: 2px solid rgba(255,59,48,.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 46px;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,59,48,.45); }
+    50%     { box-shadow: 0 0 0 18px rgba(255,59,48,0); }
+  }
+
+  h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    color: #ff4d42;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    font-size: clamp(16px, 2.4vw, 20px);
+    color: #ffd9d6;
+    font-weight: 600;
+    margin-bottom: 26px;
+  }
+
+  .chip {
+    display: inline-block;
+    background: rgba(255,59,48,.14);
+    border: 1px solid rgba(255,59,48,.4);
+    color: #ff8a82;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+  }
+
+  .msg {
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: #b9c2d0;
+    margin-bottom: 12px;
+  }
+  .msg b { color: #ffffff; }
+
+  .danger-text {
+    color: #ff4d42;
+    font-weight: 800;
+    font-size: clamp(17px, 2.4vw, 21px);
+    margin: 18px 0 28px;
+  }
+
+  .timer-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7d8798;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .timer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 34px;
+    flex-wrap: wrap;
+  }
+
+  .t-box {
+    background: #1b1f2a;
+    border: 1px solid #333a4a;
+    border-radius: 12px;
+    padding: 14px 6px;
+    min-width: 88px;
+    flex: 1 1 88px;
+    max-width: 120px;
+  }
+
+  .t-num {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+    display: block;
+  }
+
+  .t-lab {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #7d8798;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333a4a, transparent);
+    margin: 0 0 30px;
+  }
+
+  .form-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .form-note {
+    font-size: 14px;
+    color: #8b95a6;
+    margin-bottom: 24px;
+  }
+
+  .field {
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #98a3b5;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+  }
+
+  .field input {
+    width: 100%;
+    background: #0e1118;
+    border: 1.5px solid #2d3444;
+    border-radius: 10px;
+    padding: 15px 16px;
+    font-size: 16px;
+    color: #fff;
+    font-family: inherit;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+
+  .field input::placeholder { color: #5c6577; }
+
+  .field input:focus {
+    border-color: #ff4d42;
+    box-shadow: 0 0 0 4px rgba(255,59,48,.14);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  .btn {
+    width: 100%;
+    margin-top: 12px;
+    background: linear-gradient(180deg, #ff5a4e, #e0271b);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 10px 28px rgba(224,39,27,.35);
+    transition: transform .12s, box-shadow .2s, filter .2s;
+  }
+  .btn:hover { filter: brightness(1.08); box-shadow: 0 12px 34px rgba(224,39,27,.5); }
+  .btn:active { transform: scale(.985); }
+
+  .success {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(46,204,113,.1);
+    border: 1px solid rgba(46,204,113,.4);
+    color: #6ee7a0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .footer {
+    margin-top: 28px;
+    font-size: 12.5px;
+    color: #5c6577;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="icon-wrap">⚠️</div>
+
+  <h1>Website Temporarily Suspended</h1>
+
+  <p class="subtitle">Your website has been taken offline for now</p>
+
+  <div class="chip">Reason: Copyright / DMCA Violation</div>
+
+  <p class="msg">
+    <b>Your website has been temporarily suspended due to a copyright violation.</b>
+    Some content on your site appears to be copyrighted material belonging to someone else.
+  </p>
+
+  <p class="danger-text">
+    Verify your details below, otherwise your website will be permanently disabled in 6 hours.
+  </p>
+
+  <div class="timer-label">Time left before permanent disable</div>
+  <div class="timer">
+    <div class="t-box"><span class="t-num" id="hh">06</span><span class="t-lab">Hours</span></div>
+    <div class="t-box"><span class="t-num" id="mm">00</span><span class="t-lab">Minutes</span></div>
+    <div class="t-box"><span class="t-num" id="ss">00</span><span class="t-lab">Seconds</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="form-title">Verify Your Details</p>
+  <p class="form-note">Fill in the correct information so your website can be restored quickly.</p>
+
+  <form id="verifyForm" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="site">Website URL</label>
+      <input type="text" id="site" name="site" placeholder="https://yourwebsite.com" required>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" required>
+      </div>
+      <div class="field">
+        <label for="code">Verification Code</label>
+        <input type="text" id="code" name="code" placeholder="Code sent to your email" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Verify Now</button>
+
+    <div class="success" id="success">
+      ✅ Your details have been received. The verification process has started.
+      You will receive an update by email shortly.
+    </div>
+  </form>
+
+  <p class="footer">
+    This is a static template — the form does not send data to any server.<br>
+    Do not enter sensitive information (passwords / OTPs / card details) here.
+  </p>
+
+</div>
+
+<script>
+  /* ---------------- 6-hour countdown ---------------- */
+  const DURATION = 6 * 60 * 60 * 1000;
+  const KEY = 'suspension_deadline';
+
+  let deadline = Number(localStorage.getItem(KEY));
+
+  if (!deadline || deadline < Date.now()) {
+    deadline = Date.now() + DURATION;
+    localStorage.setItem(KEY, deadline);
+  }
+
+  const hhEl = document.getElementById('hh');
+  const mmEl = document.getElementById('mm');
+  const ssEl = document.getElementById('ss');
+
+  const pad = n => String(n).padStart(2, '0');
+
+  function tick() {
+    let diff = deadline - Date.now();
+    if (diff < 0) diff = 0;
+
+    const totalSec = Math.floor(diff / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+
+    hhEl.textContent = pad(h);
+    mmEl.textContent = pad(m);
+    ssEl.textContent = pad(s);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------------- Form handling ---------------- */
+  document.getElementById('verifyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const form = e.target;
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // Replace this with your backend / API call if needed.
+    document.getElementById('success').style.display = 'block';
+    document.querySelector('.btn').disabled = true;
+    document.querySelector('.btn').textContent = 'Details Submitted ✓';
+  });
+</script>
+
+</body>
+</html>
